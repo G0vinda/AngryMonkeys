@@ -58,3 +58,16 @@ C:\Users\frede\GP\AngryMonkeys\GameLib\obj\Debug\net9.0\GameLib.dll
 C:\Users\frede\GP\AngryMonkeys\GameLib\obj\Debug\net9.0\refint\GameLib.dll
 C:\Users\frede\GP\AngryMonkeys\GameLib\obj\Debug\net9.0\GameLib.pdb
 C:\Users\frede\GP\AngryMonkeys\GameLib\obj\Debug\net9.0\ref\GameLib.dll
+C:\Users\frede\GP\AngryMonkeysSolved\GameLib\bin\Debug\net9.0\GameLib.deps.json
+C:\Users\frede\GP\AngryMonkeysSolved\GameLib\bin\Debug\net9.0\GameLib.dll
+C:\Users\frede\GP\AngryMonkeysSolved\GameLib\bin\Debug\net9.0\GameLib.pdb
+C:\Users\frede\GP\AngryMonkeysSolved\GameLib\obj\Debug\net9.0\GameLib.csproj.AssemblyReference.cache
+C:\Users\frede\GP\AngryMonkeysSolved\GameLib\obj\Debug\net9.0\GameLib.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\frede\GP\AngryMonkeysSolved\GameLib\obj\Debug\net9.0\GameLib.AssemblyInfoInputs.cache
+C:\Users\frede\GP\AngryMonkeysSolved\GameLib\obj\Debug\net9.0\GameLib.AssemblyInfo.cs
+C:\Users\frede\GP\AngryMonkeysSolved\GameLib\obj\Debug\net9.0\GameLib.csproj.CoreCompileInputs.cache
+C:\Users\frede\GP\AngryMonkeysSolved\GameLib\obj\Debug\net9.0\GameLib.sourcelink.json
+C:\Users\frede\GP\AngryMonkeysSolved\GameLib\obj\Debug\net9.0\GameLib.dll
+C:\Users\frede\GP\AngryMonkeysSolved\GameLib\obj\Debug\net9.0\refint\GameLib.dll
+C:\Users\frede\GP\AngryMonkeysSolved\GameLib\obj\Debug\net9.0\GameLib.pdb
+C:\Users\frede\GP\AngryMonkeysSolved\GameLib\obj\Debug\net9.0\ref\GameLib.dll

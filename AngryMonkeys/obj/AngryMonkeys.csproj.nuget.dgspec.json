@@ -1,17 +1,17 @@
 {
   "format": 1,
   "restore": {
-    "C:\\Users\\frede\\GP\\AngryMonkeys\\AngryMonkeys\\AngryMonkeys.csproj": {}
+    "C:\\Users\\frede\\GP\\AngryMonkeysSolved\\AngryMonkeys\\AngryMonkeys.csproj": {}
   },
   "projects": {
-    "C:\\Users\\frede\\GP\\AngryMonkeys\\AngryMonkeys\\AngryMonkeys.csproj": {
+    "C:\\Users\\frede\\GP\\AngryMonkeysSolved\\AngryMonkeys\\AngryMonkeys.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "C:\\Users\\frede\\GP\\AngryMonkeys\\AngryMonkeys\\AngryMonkeys.csproj",
+        "projectUniqueName": "C:\\Users\\frede\\GP\\AngryMonkeysSolved\\AngryMonkeys\\AngryMonkeys.csproj",
         "projectName": "AngryMonkeys",
-        "projectPath": "C:\\Users\\frede\\GP\\AngryMonkeys\\AngryMonkeys\\AngryMonkeys.csproj",
+        "projectPath": "C:\\Users\\frede\\GP\\AngryMonkeysSolved\\AngryMonkeys\\AngryMonkeys.csproj",
         "packagesPath": "C:\\Users\\frede\\.nuget\\packages\\",
-        "outputPath": "C:\\Users\\frede\\GP\\AngryMonkeys\\AngryMonkeys\\obj\\",
+        "outputPath": "C:\\Users\\frede\\GP\\AngryMonkeysSolved\\AngryMonkeys\\obj\\",
         "projectStyle": "PackageReference",
         "configFilePaths": [
           "C:\\Users\\frede\\AppData\\Roaming\\NuGet\\NuGet.Config"
@@ -26,8 +26,8 @@
           "net9.0": {
             "targetAlias": "net9.0",
             "projectReferences": {
-              "C:\\Users\\frede\\GP\\AngryMonkeys\\GameLib\\GameLib.csproj": {
-                "projectPath": "C:\\Users\\frede\\GP\\AngryMonkeys\\GameLib\\GameLib.csproj"
+              "C:\\Users\\frede\\GP\\AngryMonkeysSolved\\GameLib\\GameLib.csproj": {
+                "projectPath": "C:\\Users\\frede\\GP\\AngryMonkeysSolved\\GameLib\\GameLib.csproj"
               }
             }
           }
@@ -95,14 +95,14 @@
         }
       }
     },
-    "C:\\Users\\frede\\GP\\AngryMonkeys\\GameLib\\GameLib.csproj": {
+    "C:\\Users\\frede\\GP\\AngryMonkeysSolved\\GameLib\\GameLib.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "C:\\Users\\frede\\GP\\AngryMonkeys\\GameLib\\GameLib.csproj",
+        "projectUniqueName": "C:\\Users\\frede\\GP\\AngryMonkeysSolved\\GameLib\\GameLib.csproj",
         "projectName": "GameLib",
-        "projectPath": "C:\\Users\\frede\\GP\\AngryMonkeys\\GameLib\\GameLib.csproj",
+        "projectPath": "C:\\Users\\frede\\GP\\AngryMonkeysSolved\\GameLib\\GameLib.csproj",
         "packagesPath": "C:\\Users\\frede\\.nuget\\packages\\",
-        "outputPath": "C:\\Users\\frede\\GP\\AngryMonkeys\\GameLib\\obj\\",
+        "outputPath": "C:\\Users\\frede\\GP\\AngryMonkeysSolved\\GameLib\\obj\\",
         "projectStyle": "PackageReference",
         "configFilePaths": [
           "C:\\Users\\frede\\AppData\\Roaming\\NuGet\\NuGet.Config"
