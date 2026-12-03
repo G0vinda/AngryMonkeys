@@ -11,14 +11,14 @@ namespace GameLib.Physics;
 /// </summary>
 public static class CollisionDetection
 {
-    public static List<Contact> FindCollisions(List<Collider> activeColliders)
+    public static List<ContactManifold> FindCollisions(List<Collider> activeColliders)
     {
         var broadCollisionPairs = FindBroadCollisionPairs(activeColliders);
 
-        var contacts = new List<Contact>();
+        var contacts = new List<ContactManifold>();
         foreach (var broadCollisionPair in broadCollisionPairs)
         {
-            if (TryFindNarrowCollisionContact(broadCollisionPair.a, broadCollisionPair.b, out var contact) && contact.SeparatingVelocity < 0)
+            if (TryFindNarrowCollisionContact(broadCollisionPair.a, broadCollisionPair.b, out var contact))
                 contacts.Add(contact);
         }
 
@@ -57,9 +57,9 @@ public static class CollisionDetection
         return collisionPairs;
     }
 
-    private static bool TryFindNarrowCollisionContact(Collider a, Collider b, out Contact contact)
+    private static bool TryFindNarrowCollisionContact(Collider a, Collider b, out ContactManifold contactManifold)
     {
-        contact = (a, b) switch
+        contactManifold = (a, b) switch
         {
             (CircleCollider colA, CircleCollider colB) => FindNarrowCollisionContactCircleCircle(colA, colB),
             (CircleCollider colA, PolygonCollider colB) => FindNarrowCollisionContactCirclePolygon(colA, colB),
@@ -69,10 +69,10 @@ public static class CollisionDetection
                 $"There is not FindNarrowCollisionContact method for {a.GetType().Name}, {b.GetType().Name}!")
         };
         
-        return contact != null;
+        return contactManifold != null;
     }
 
-    private static Contact FindNarrowCollisionContactCircleCircle(CircleCollider circleA, CircleCollider circleB)
+    private static ContactManifold FindNarrowCollisionContactCircleCircle(CircleCollider circleA, CircleCollider circleB)
     {
         var radSum = circleA.Radius + circleB.Radius;
         var distanceSquared = Vector2.DistanceSquared(circleA.Position, circleB.Position);
@@ -81,10 +81,10 @@ public static class CollisionDetection
         
         var normal = Vector2.Normalize(circleA.Position - circleB.Position);
         var contactPoint = circleB.Position + normal * circleB.Radius;
-        return new Contact(contactPoint, normal, circleA, circleB);
+        return new ContactManifold(contactPoint, normal, circleA, circleB);
     }
 
-    private static Contact FindNarrowCollisionContactCirclePolygon(CircleCollider circle, PolygonCollider polygon)
+    private static ContactManifold FindNarrowCollisionContactCirclePolygon(CircleCollider circle, PolygonCollider polygon)
     {
         Collider referenceCollider = polygon;
         Collider incidentCollider = circle;
@@ -124,10 +124,10 @@ public static class CollisionDetection
             incidentCollider = polygon;
             contactPoint = closestCornerToCircle;
         }
-        return new Contact(contactPoint, mtv, incidentCollider, referenceCollider);
+        return new ContactManifold(contactPoint, mtv, incidentCollider, referenceCollider);
     }
 
-    private static Contact FindNarrowCollisionContactPolygonPolygon(PolygonCollider polygonA, PolygonCollider polygonB)
+    private static ContactManifold FindNarrowCollisionContactPolygonPolygon(PolygonCollider polygonA, PolygonCollider polygonB)
     {
         PolygonCollider referenceCollider = null;
         PolygonCollider incidentCollider = null;
@@ -181,9 +181,26 @@ public static class CollisionDetection
         var incidentEdges = incidentCollider!.GetEdges();
         var incidentCollisionEdge = incidentEdges.MinBy(e => Vector2.Dot(e.Normal, mtv));
         var clippedIncidentEdge = incidentCollisionEdge.ClipToOtherEdge(referenceEdge);
-        var collisionPoint = clippedIncidentEdge.Corners.MinBy(c => Vector2.Dot(c, mtv));
-        
-        return new Contact(collisionPoint, mtv, incidentCollider, referenceCollider);
+        var referencePoint = Vector2.Dot(referenceEdge.Corners[0], mtv);
+        var contactPoints = new List<Vector2>(2);
+        for (var i = 0; i < 2; i++)
+        {
+            var incidentPoint = Vector2.Dot(clippedIncidentEdge.Corners[i], mtv);
+            if (incidentPoint < referencePoint)
+            {
+                contactPoints.Add(clippedIncidentEdge.Corners[i]);
+            }
+        }
+
+        var contactManifold = contactPoints.Count switch
+        {
+            2 => new ContactManifold(contactPoints, mtv, incidentCollider, referenceCollider),
+            1 => new ContactManifold(contactPoints[0], mtv, incidentCollider, referenceCollider),
+            0 => throw new Exception("No contact points found"),
+            _ => null
+        };
+
+        return contactManifold;
     }
 
     private static float GetMinOnAxis(Vector2 axis, Vector2[] coordinates)

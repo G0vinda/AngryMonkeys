@@ -43,6 +43,11 @@ public class RigidBody(float mass) : Component
         Velocity += impulseDirection * magnitude;
     }
 
+    public void AddImpulse(Vector2 impulse)
+    {
+        Velocity += impulse * InvertedMass;
+    }
+
     public void AddForce(Vector2 forceDirection, float magnitude)
     {
         AddForce(forceDirection * magnitude);
