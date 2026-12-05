@@ -1,95 +1,86 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Diagnostics;
 using Microsoft.Xna.Framework;
 
 namespace GameLib.Physics;
 
 public static class CollisionSolver
 {
+    private const int SolverIterations = 8;
+    
     public static void ResolveCollisions(List<Collider> activeColliders)
     {
-        var contactManifolds = CollisionDetection.FindCollisions(activeColliders);
-        foreach (var contactManifold in contactManifolds)
+        var contacts = CollisionDetection.FindCollisions(activeColliders);
+        foreach (var contact in contacts)
         {
-            contactManifold.Colliders[0].TriggerCollisionWith(contactManifold.Colliders[1]);
-            contactManifold.Colliders[1].TriggerCollisionWith(contactManifold.Colliders[0]);
-            ResolveContactManifold(contactManifold);
+            contact.IncidentCollider.TriggerCollisionWith(contact.ReferenceCollider);
+            contact.ReferenceCollider.TriggerCollisionWith(contact.IncidentCollider);
+        }
+        
+        for (var i = 0; i < SolverIterations; i++)
+        {
+            foreach (var contact in contacts)
+            {
+                ResolveContact(contact);
+            }
         }
     }
 
-    private static void ResolveContactManifold(ContactManifold contactManifold)
+    private static void ResolveContact(Contact contact)
     {
-        var incidentRigidbody = contactManifold.Colliders[0].RigidBody;
-        var referenceRigidbody = contactManifold.Colliders[1].RigidBody;
-        var inverseMassSum = (incidentRigidbody?.InvertedMass ?? 0) + (referenceRigidbody?.InvertedMass ?? 0);
-
-        var incNormalImpulsesLinear = new Vector2[2];
-        var refNormalImpulsesLinear = new Vector2[2];
-        var incNormalImpulsesAngular = new float[2];
-        var refNormalImpulsesAngular = new float[2];
+        // Normal velocities
+        contact.CalculateVelocities();
         
-        var incTangentImpulsesLinear = new Vector2[2];
-        var refTangentImpulsesLinear = new Vector2[2];
-        var incTangentImpulsesAngular = new float[2];
-        var refTangentImpulsesAngular = new float[2];
+        var incrementalNormalImpulseMagnitude =
+            (contact.TargetSeparatingVelocity - contact.SeparatingVelocity) * contact.EffectiveMassN;
         
-        for (var i = 0; i < contactManifold.NumberOfContacts; i++)
+        var oldNormalImpulse = contact.AccumulatedNormalImpulse;
+        contact.AccumulatedNormalImpulse = MathF.Max(0f, oldNormalImpulse + incrementalNormalImpulseMagnitude);
+        incrementalNormalImpulseMagnitude = contact.AccumulatedNormalImpulse - oldNormalImpulse;
+        
+        ApplyImpulse(contact, incrementalNormalImpulseMagnitude, contact.Normal, contact.RPerpIncDotN, contact.RPerpRefDotN);
+        
+        // Friction
+        contact.CalculateVelocities(); // Chatty sagt es ist besser Friction nach einem Velocity Update zu machen (?)
+        
+        var incrementalTangentImpulseMagnitude = -Vector2.Dot(contact.RelativeVelocity, contact.Tangent) * contact.EffectiveMassT;
+        
+        var maxStaticFriction = contact.AccumulatedNormalImpulse * contact.StaticFriction;
+        var maxDynamicFriction = contact.AccumulatedNormalImpulse * contact.DynamicFriction;
+
+        var oldTangentImpulse = contact.AccumulatedTangentImpulse;
+        var candidateTangentImpulseMagnitude = incrementalTangentImpulseMagnitude + oldTangentImpulse;
+
+        if (MathF.Abs(candidateTangentImpulseMagnitude) <= maxStaticFriction) // could be unstable (?)
         {
-            if (contactManifold.SeparatingVelocities[i] > 0)
-                continue;
-            
-            var rPerpIncDotN = Vector2.Dot(contactManifold.RPerpIncidents[i], contactManifold.Normal);
-            var rPerpRefDotN = Vector2.Dot(contactManifold.RPerpReferences[i], contactManifold.Normal);
-
-
-            var inverseInertiaIncidentN = MathF.Pow(rPerpIncDotN, 2) * incidentRigidbody?.InvertedInertia ?? 0;
-            var inverseInertiaReferenceN = MathF.Pow(rPerpRefDotN, 2) * referenceRigidbody?.InvertedInertia ?? 0;
-            var inverseInertiaSumN = inverseInertiaIncidentN + inverseInertiaReferenceN;
-
-            var normalImpulseMagnitude = -(1 + contactManifold.Elasticity) * contactManifold.SeparatingVelocities[i] /
-                                         (inverseMassSum + inverseInertiaSumN);
-
-            incNormalImpulsesLinear[i] = contactManifold.Normal * normalImpulseMagnitude;
-            refNormalImpulsesLinear[i] = -contactManifold.Normal * normalImpulseMagnitude;
-            incNormalImpulsesAngular[i] = normalImpulseMagnitude * rPerpIncDotN;
-            refNormalImpulsesAngular[i] = -normalImpulseMagnitude * rPerpRefDotN;
-
-            if (contactManifold.Tangents[i].LengthSquared() <= float.Epsilon)
-            {
-                continue;
-            }
-            
-            var rPerpIncDotT = Vector2.Dot(contactManifold.RPerpIncidents[i], contactManifold.Tangents[i]);
-            var rPerpRefDotT = Vector2.Dot(contactManifold.RPerpReferences[i], contactManifold.Tangents[i]);
-            
-            var inverseInertiaIncidentT = MathF.Pow(rPerpIncDotT, 2) * incidentRigidbody?.InvertedInertia ?? 0;
-            var inverseInertiaReferenceT = MathF.Pow(rPerpRefDotT, 2) * referenceRigidbody?.InvertedInertia ?? 0;
-            var inverseInertiaSumT = inverseInertiaIncidentT + inverseInertiaReferenceT;
-            
-            var tangentImpulseMagnitude = -Vector2.Dot(contactManifold.RelativeVelocities[i], contactManifold.Tangents[i]) /
-                                           (inverseMassSum + inverseInertiaSumT);
-
-            if (tangentImpulseMagnitude < normalImpulseMagnitude * contactManifold.StaticFriction)
-            {
-                tangentImpulseMagnitude = -normalImpulseMagnitude * contactManifold.DynamicFriction;
-            }
-
-            incTangentImpulsesLinear[i] = contactManifold.Tangents[i] * tangentImpulseMagnitude;
-            refTangentImpulsesLinear[i] = -contactManifold.Tangents[i] * tangentImpulseMagnitude;
-            incTangentImpulsesAngular[i] = tangentImpulseMagnitude * rPerpIncDotT;
-            refTangentImpulsesAngular[i] = -tangentImpulseMagnitude * rPerpRefDotT;
+            contact.AccumulatedTangentImpulse = candidateTangentImpulseMagnitude;
         }
-
-
-        //Habe diesen Aufbau gewählt, damit man gut debuggen kann.
-        //Bei einem gerade fallenden Objekt mit symmetrischen Kontaktpunkte sollte sich so der RotationImpulse auscanceln
-        for (var i = 0; i < contactManifold.NumberOfContacts; i++)
+        else
         {
-            incidentRigidbody?.AddImpulse(incNormalImpulsesLinear[i] + incTangentImpulsesLinear[i]);
-            incidentRigidbody?.AddRotationImpulse(incNormalImpulsesAngular[i] + incTangentImpulsesAngular[i]);
-
-            referenceRigidbody?.AddImpulse(refNormalImpulsesLinear[i] + refTangentImpulsesLinear[i]);
-            referenceRigidbody?.AddRotationImpulse(refNormalImpulsesAngular[i] + refTangentImpulsesAngular[i]);
+            contact.AccumulatedTangentImpulse = Math.Clamp(
+                candidateTangentImpulseMagnitude,
+                -maxDynamicFriction, 
+                maxDynamicFriction);    
         }
+        
+        incrementalTangentImpulseMagnitude = contact.AccumulatedTangentImpulse - oldTangentImpulse;
+        
+        ApplyImpulse(contact, incrementalTangentImpulseMagnitude, contact.Tangent, contact.RPerpIncDotT, contact.RPerpRefDotT);
+        
+        // Old way to determine what friction to use
+        // if (tangentImpulseMagnitude < incrementalNormalImpulseMagnitude * contact.StaticFriction)
+        // {
+        //     tangentImpulseMagnitude = -incrementalNormalImpulseMagnitude * contact.DynamicFriction;
+        // }
+    }
+
+    private static void ApplyImpulse(Contact contact, float magnitude, Vector2 dir, float rPerpIncDotDir, float rPerpRefDotDir)
+    {
+        var impulse = magnitude * dir;
+        contact.IncidentCollider.RigidBody?.AddImpulse(impulse);
+        contact.IncidentCollider.RigidBody?.AddRotationImpulse(magnitude * rPerpIncDotDir);
+        contact.ReferenceCollider.RigidBody?.AddImpulse(-impulse);
+        contact.ReferenceCollider.RigidBody?.AddRotationImpulse(-magnitude * rPerpRefDotDir);
     }
 }

@@ -11,15 +11,20 @@ namespace GameLib.Physics;
 /// </summary>
 public static class CollisionDetection
 {
-    public static List<ContactManifold> FindCollisions(List<Collider> activeColliders)
+    public static List<Contact> FindCollisions(List<Collider> activeColliders)
     {
         var broadCollisionPairs = FindBroadCollisionPairs(activeColliders);
 
-        var contacts = new List<ContactManifold>();
+        var contacts = new List<Contact>();
         foreach (var broadCollisionPair in broadCollisionPairs)
         {
-            if (TryFindNarrowCollisionContact(broadCollisionPair.a, broadCollisionPair.b, out var contact))
-                contacts.Add(contact);
+            if (TryFindNarrowCollisionContacts(broadCollisionPair.a, broadCollisionPair.b, out var contactManifold))
+            {
+                if (contactManifold.ContactA != null)
+                    contacts.Add(contactManifold.ContactA);
+                if (contactManifold.ContactB != null)
+                    contacts.Add(contactManifold.ContactB);
+            }
         }
 
         return contacts;
@@ -57,9 +62,9 @@ public static class CollisionDetection
         return collisionPairs;
     }
 
-    private static bool TryFindNarrowCollisionContact(Collider a, Collider b, out ContactManifold contactManifold)
+    private static bool TryFindNarrowCollisionContacts(Collider a, Collider b, out ContactManifold contacts)
     {
-        contactManifold = (a, b) switch
+        var foundContact = (a, b) switch
         {
             (CircleCollider colA, CircleCollider colB) => FindNarrowCollisionContactCircleCircle(colA, colB),
             (CircleCollider colA, PolygonCollider colB) => FindNarrowCollisionContactCirclePolygon(colA, colB),
@@ -68,11 +73,18 @@ public static class CollisionDetection
             _ => throw new ArgumentException(
                 $"There is not FindNarrowCollisionContact method for {a.GetType().Name}, {b.GetType().Name}!")
         };
-        
-        return contactManifold != null;
+
+        if (foundContact.HasValue)
+        {
+            contacts = foundContact.Value;
+            return true;
+        }
+
+        contacts = default;
+        return false;
     }
 
-    private static ContactManifold FindNarrowCollisionContactCircleCircle(CircleCollider circleA, CircleCollider circleB)
+    private static ContactManifold? FindNarrowCollisionContactCircleCircle(CircleCollider circleA, CircleCollider circleB)
     {
         var radSum = circleA.Radius + circleB.Radius;
         var distanceSquared = Vector2.DistanceSquared(circleA.Position, circleB.Position);
@@ -81,10 +93,11 @@ public static class CollisionDetection
         
         var normal = Vector2.Normalize(circleA.Position - circleB.Position);
         var contactPoint = circleB.Position + normal * circleB.Radius;
-        return new ContactManifold(contactPoint, normal, circleA, circleB);
+        var contact = new Contact(contactPoint, normal, circleA, circleB);
+        return new ContactManifold(contact);
     }
 
-    private static ContactManifold FindNarrowCollisionContactCirclePolygon(CircleCollider circle, PolygonCollider polygon)
+    private static ContactManifold? FindNarrowCollisionContactCirclePolygon(CircleCollider circle, PolygonCollider polygon)
     {
         Collider referenceCollider = polygon;
         Collider incidentCollider = circle;
@@ -124,10 +137,12 @@ public static class CollisionDetection
             incidentCollider = polygon;
             contactPoint = closestCornerToCircle;
         }
-        return new ContactManifold(contactPoint, mtv, incidentCollider, referenceCollider);
+
+        var contact = new Contact(contactPoint, mtv, incidentCollider, referenceCollider);
+        return new ContactManifold(contact);
     }
 
-    private static ContactManifold FindNarrowCollisionContactPolygonPolygon(PolygonCollider polygonA, PolygonCollider polygonB)
+    private static ContactManifold? FindNarrowCollisionContactPolygonPolygon(PolygonCollider polygonA, PolygonCollider polygonB)
     {
         PolygonCollider referenceCollider = null;
         PolygonCollider incidentCollider = null;
@@ -182,20 +197,21 @@ public static class CollisionDetection
         var incidentCollisionEdge = incidentEdges.MinBy(e => Vector2.Dot(e.Normal, mtv));
         var clippedIncidentEdge = incidentCollisionEdge.ClipToOtherEdge(referenceEdge);
         var referencePoint = Vector2.Dot(referenceEdge.Corners[0], mtv);
-        var contactPoints = new List<Vector2>(2);
+        var contacts = new List<Contact>();
         for (var i = 0; i < 2; i++)
         {
             var incidentPoint = Vector2.Dot(clippedIncidentEdge.Corners[i], mtv);
             if (incidentPoint < referencePoint)
             {
-                contactPoints.Add(clippedIncidentEdge.Corners[i]);
+                var contactPoint = clippedIncidentEdge.Corners[i];
+                contacts.Add(new Contact(contactPoint, mtv, incidentCollider, referenceCollider));
             }
         }
 
-        var contactManifold = contactPoints.Count switch
+        ContactManifold? contactManifold = contacts.Count switch
         {
-            2 => new ContactManifold(contactPoints, mtv, incidentCollider, referenceCollider),
-            1 => new ContactManifold(contactPoints[0], mtv, incidentCollider, referenceCollider),
+            2 => new ContactManifold(contacts[0], contacts[1]),
+            1 => new ContactManifold(contacts[0]),
             0 => throw new Exception("No contact points found"),
             _ => null
         };

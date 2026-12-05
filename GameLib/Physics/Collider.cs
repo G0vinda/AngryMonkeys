@@ -11,7 +11,7 @@ namespace GameLib.Physics;
 public abstract class Collider : Component
 {
     public RigidBody RigidBody { get; private set; }
-    public float Elasticity { get; set; } = 0.1f;
+    public float Elasticity { get; set; } = 0.6f;
     public byte CollisionLayer { get; set; } = 1;
     public byte CollisionMask { get; set; } = byte.MaxValue;
     public Vector2 Position => GameObject.Position;

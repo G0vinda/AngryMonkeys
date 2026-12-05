@@ -1,4 +1,5 @@
-﻿using GameLib.Engine;
+﻿using System;
+using GameLib.Engine;
 using GameLib.Physics;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
@@ -59,17 +60,15 @@ public class AngryMonkeysGame() : Core("AngryMonkeys", 1700, 950)
             new TriangleCollider(new Vector2(-70, 35), new Vector2(0, -35), new Vector2(70, 35))
         ]);
 
-        var baseY = Graphics.GraphicsDevice.Viewport.Height - 300;
+        var baseY = Graphics.GraphicsDevice.Viewport.Height - 280;
         
-        stoneObstacleTemplate.Instantiate(new Vector2(1000, baseY));
-        stoneObstacleTemplate.Instantiate(new Vector2(1140, baseY));
-        stoneObstacleTemplate.Instantiate(new Vector2(1280, baseY));
-        stoneObstacleTemplate.Instantiate(new Vector2(1420, baseY));
+        woodObstacleTemplate.Instantiate(new Vector2(1000, baseY));
+        woodObstacleTemplate.Instantiate(new Vector2(1105, baseY));
+        stoneObstacleTemplate.Instantiate(new Vector2(1055, baseY - 140), MathHelper.ToRadians(90f));
         
-        woodObstacleTemplate.Instantiate(new Vector2(1350, baseY - 105), MathHelper.ToRadians(90));
-        alienPinkTemplate.Instantiate(new Vector2(1210, baseY - 20));
         
-        woodenTriangleTemplate.Instantiate(new Vector2(1070, baseY - 150), MathHelper.ToRadians(90));
+        
+        
     }
     
     private void CreateMonkeyCannon()
