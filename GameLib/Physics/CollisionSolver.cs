@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Diagnostics;
+using GameLib.Engine;
 using Microsoft.Xna.Framework;
 
 namespace GameLib.Physics;
@@ -33,7 +34,7 @@ public static class CollisionSolver
         contact.CalculateVelocities();
         
         var incrementalNormalImpulseMagnitude =
-            (contact.TargetSeparatingVelocity - contact.SeparatingVelocity) * contact.EffectiveMassN;
+            (contact.TargetSeparatingVelocity - contact.SeparatingVelocity + 1f * (contact.CollisionDepth * 0.01666f)) * contact.EffectiveMassN;
         
         var oldNormalImpulse = contact.AccumulatedNormalImpulse;
         contact.AccumulatedNormalImpulse = MathF.Max(0f, oldNormalImpulse + incrementalNormalImpulseMagnitude);
@@ -58,7 +59,7 @@ public static class CollisionSolver
         }
         else
         {
-            contact.AccumulatedTangentImpulse = Math.Clamp(
+            contact.AccumulatedTangentImpulse = Math.Clamp( 
                 candidateTangentImpulseMagnitude,
                 -maxDynamicFriction, 
                 maxDynamicFriction);    
@@ -67,12 +68,6 @@ public static class CollisionSolver
         incrementalTangentImpulseMagnitude = contact.AccumulatedTangentImpulse - oldTangentImpulse;
         
         ApplyImpulse(contact, incrementalTangentImpulseMagnitude, contact.Tangent, contact.RPerpIncDotT, contact.RPerpRefDotT);
-        
-        // Old way to determine what friction to use
-        // if (tangentImpulseMagnitude < incrementalNormalImpulseMagnitude * contact.StaticFriction)
-        // {
-        //     tangentImpulseMagnitude = -incrementalNormalImpulseMagnitude * contact.DynamicFriction;
-        // }
     }
 
     private static void ApplyImpulse(Contact contact, float magnitude, Vector2 dir, float rPerpIncDotDir, float rPerpRefDotDir)

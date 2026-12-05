@@ -87,13 +87,14 @@ public static class CollisionDetection
     private static ContactManifold? FindNarrowCollisionContactCircleCircle(CircleCollider circleA, CircleCollider circleB)
     {
         var radSum = circleA.Radius + circleB.Radius;
-        var distanceSquared = Vector2.DistanceSquared(circleA.Position, circleB.Position);
-        if (distanceSquared > radSum * radSum) 
+        var distance = Vector2.Distance(circleA.Position, circleB.Position);
+        var collisionDepth = radSum - distance;
+        if (collisionDepth < 0) 
             return null;
         
         var normal = Vector2.Normalize(circleA.Position - circleB.Position);
         var contactPoint = circleB.Position + normal * circleB.Radius;
-        var contact = new Contact(contactPoint, normal, circleA, circleB);
+        var contact = new Contact(contactPoint, collisionDepth, normal, circleA, circleB);
         return new ContactManifold(contact);
     }
 
@@ -136,9 +137,10 @@ public static class CollisionDetection
             referenceCollider = circle;
             incidentCollider = polygon;
             contactPoint = closestCornerToCircle;
+            minCollisionDepth = circleCollisionDepth;
         }
 
-        var contact = new Contact(contactPoint, mtv, incidentCollider, referenceCollider);
+        var contact = new Contact(contactPoint, minCollisionDepth, mtv, incidentCollider, referenceCollider);
         return new ContactManifold(contact);
     }
 
@@ -201,10 +203,11 @@ public static class CollisionDetection
         for (var i = 0; i < 2; i++)
         {
             var incidentPoint = Vector2.Dot(clippedIncidentEdge.Corners[i], mtv);
-            if (incidentPoint < referencePoint)
+            var collisionDepth = referencePoint - incidentPoint;
+            if (collisionDepth >= 0)
             {
                 var contactPoint = clippedIncidentEdge.Corners[i];
-                contacts.Add(new Contact(contactPoint, mtv, incidentCollider, referenceCollider));
+                contacts.Add(new Contact(contactPoint, collisionDepth, mtv, incidentCollider, referenceCollider));
             }
         }
 

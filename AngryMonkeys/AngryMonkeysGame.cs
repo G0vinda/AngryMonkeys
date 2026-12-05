@@ -60,15 +60,44 @@ public class AngryMonkeysGame() : Core("AngryMonkeys", 1700, 950)
             new TriangleCollider(new Vector2(-70, 35), new Vector2(0, -35), new Vector2(70, 35))
         ]);
 
-        var baseY = Graphics.GraphicsDevice.Viewport.Height - 280;
+        var baseY = Graphics.GraphicsDevice.Viewport.Height - 260;
+        //
+        // woodObstacleTemplate.Instantiate(new Vector2(1000, baseY), MathHelper.ToRadians(90f));
+        // woodObstacleTemplate.Instantiate(new Vector2(1140, baseY), MathHelper.ToRadians(90f));
+        // woodObstacleTemplate.Instantiate(new Vector2(1280, baseY), MathHelper.ToRadians(90f));
+        // woodObstacleTemplate.Instantiate(new Vector2(1070, baseY - 70), MathHelper.ToRadians(90f));
+        // woodObstacleTemplate.Instantiate(new Vector2(1210, baseY - 70), MathHelper.ToRadians(90f));
+        // woodObstacleTemplate.Instantiate(new Vector2(1140, baseY - 140), MathHelper.ToRadians(90f));
+        // woodObstacleTemplate.Instantiate(new Vector2(1140, baseY - 210), MathHelper.ToRadians(90f));
+        // woodObstacleTemplate.Instantiate(new Vector2(1140, baseY - 280), MathHelper.ToRadians(90f));
+        // woodObstacleTemplate.Instantiate(new Vector2(1140, baseY - 350), MathHelper.ToRadians(90f));
+        // woodObstacleTemplate.Instantiate(new Vector2(1140, baseY - 420), MathHelper.ToRadians(90f));
+        //
+        // woodObstacleTemplate.Instantiate(new Vector2(1400, baseY - 50), MathHelper.ToRadians(60f));
         
-        woodObstacleTemplate.Instantiate(new Vector2(1000, baseY));
-        woodObstacleTemplate.Instantiate(new Vector2(1105, baseY));
-        stoneObstacleTemplate.Instantiate(new Vector2(1055, baseY - 140), MathHelper.ToRadians(90f));
+        stoneObstacleTemplate.Instantiate(new Vector2(1000, baseY));
+        stoneObstacleTemplate.Instantiate(new Vector2(1140, baseY));
+        stoneObstacleTemplate.Instantiate(new Vector2(1280, baseY));
+        stoneObstacleTemplate.Instantiate(new Vector2(1420, baseY));
         
+        woodObstacleTemplate.Instantiate(new Vector2(1070, baseY - 105), MathHelper.ToRadians(90));
+        stoneObstacleTemplate.Instantiate(new Vector2(1210, baseY - 105), MathHelper.ToRadians(90));
+        woodObstacleTemplate.Instantiate(new Vector2(1350, baseY - 105), MathHelper.ToRadians(90));
         
+        woodObstacleTemplate.Instantiate(new Vector2(1070, baseY - 210));
+        woodObstacleTemplate.Instantiate(new Vector2(1210, baseY - 210));
+        woodObstacleTemplate.Instantiate(new Vector2(1350, baseY - 210));
         
+        woodObstacleTemplate.Instantiate(new Vector2(1140, baseY - 315), MathHelper.ToRadians(90));
+        woodObstacleTemplate.Instantiate(new Vector2(1280, baseY - 315), MathHelper.ToRadians(90));
         
+        woodObstacleTemplate.Instantiate(new Vector2(1140, baseY - 420));
+        woodObstacleTemplate.Instantiate(new Vector2(1280, baseY - 420));
+
+        alienPinkTemplate.Instantiate(new Vector2(1140, baseY - 210));
+        alienPinkTemplate.Instantiate(new Vector2(1280, baseY - 210));
+
+        woodenTriangleTemplate.Instantiate(new Vector2(1210, baseY - 525));
     }
     
     private void CreateMonkeyCannon()

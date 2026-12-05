@@ -27,12 +27,17 @@ public class Contact
     public float AccumulatedTangentImpulse { get; set; }
     public float TargetSeparatingVelocity { get; }
     
+    public float CollisionDepth { get; }
+    
     private readonly Vector2 _rPerpInc;
     private readonly Vector2 _rPerpRef;
+
+    private const float RestitutionThreshold = 0.5f;
     
-    public Contact(Vector2 point, Vector2 normal, Collider incidentCollider, Collider referenceCollider)
+    public Contact(Vector2 point, float collisionDepth, Vector2 normal, Collider incidentCollider, Collider referenceCollider)
     {
         Point = point;
+        CollisionDepth = collisionDepth;
         Normal = normal;
         Tangent = new Vector2(normal.Y, -normal.X);
         IncidentCollider = incidentCollider;
@@ -61,7 +66,10 @@ public class Contact
         EffectiveMassT = 1 / (invertedMassSum + invertedInertiaSumT);
 
         CalculateVelocities();
-        TargetSeparatingVelocity = MathF.Max(0, -Elasticity * SeparatingVelocity); // could check for "RestitutionThreshold"
+        //TargetSeparatingVelocity = MathF.Max(0, -Elasticity * SeparatingVelocity);
+        TargetSeparatingVelocity = SeparatingVelocity < -RestitutionThreshold
+            ? -Elasticity * SeparatingVelocity
+            : 0f;
     }
 
     public void CalculateVelocities()
