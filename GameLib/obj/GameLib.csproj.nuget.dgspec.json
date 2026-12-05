@@ -1,20 +1,20 @@
 {
   "format": 1,
   "restore": {
-    "C:\\Users\\frede\\GP\\AngryMonkeysSolved\\GameLib\\GameLib.csproj": {}
+    "E:\\GodotProjekte\\AngryMonkeys\\GameLib\\GameLib.csproj": {}
   },
   "projects": {
-    "C:\\Users\\frede\\GP\\AngryMonkeysSolved\\GameLib\\GameLib.csproj": {
+    "E:\\GodotProjekte\\AngryMonkeys\\GameLib\\GameLib.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "C:\\Users\\frede\\GP\\AngryMonkeysSolved\\GameLib\\GameLib.csproj",
+        "projectUniqueName": "E:\\GodotProjekte\\AngryMonkeys\\GameLib\\GameLib.csproj",
         "projectName": "GameLib",
-        "projectPath": "C:\\Users\\frede\\GP\\AngryMonkeysSolved\\GameLib\\GameLib.csproj",
-        "packagesPath": "C:\\Users\\frede\\.nuget\\packages\\",
-        "outputPath": "C:\\Users\\frede\\GP\\AngryMonkeysSolved\\GameLib\\obj\\",
+        "projectPath": "E:\\GodotProjekte\\AngryMonkeys\\GameLib\\GameLib.csproj",
+        "packagesPath": "C:\\Users\\anton\\.nuget\\packages\\",
+        "outputPath": "E:\\GodotProjekte\\AngryMonkeys\\GameLib\\obj\\",
         "projectStyle": "PackageReference",
         "configFilePaths": [
-          "C:\\Users\\frede\\AppData\\Roaming\\NuGet\\NuGet.Config"
+          "C:\\Users\\anton\\AppData\\Roaming\\NuGet\\NuGet.Config"
         ],
         "originalTargetFrameworks": [
           "net9.0"
@@ -37,8 +37,7 @@
           "enableAudit": "true",
           "auditLevel": "low",
           "auditMode": "direct"
-        },
-        "SdkAnalysisLevel": "10.0.400"
+        }
       },
       "frameworks": {
         "net9.0": {
@@ -61,26 +60,12 @@
           ],
           "assetTargetFallback": true,
           "warn": true,
-          "downloadDependencies": [
-            {
-              "name": "Microsoft.AspNetCore.App.Ref",
-              "version": "[9.0.21, 9.0.21]"
-            },
-            {
-              "name": "Microsoft.NETCore.App.Ref",
-              "version": "[9.0.21, 9.0.21]"
-            },
-            {
-              "name": "Microsoft.WindowsDesktop.App.Ref",
-              "version": "[9.0.21, 9.0.21]"
-            }
-          ],
           "frameworkReferences": {
             "Microsoft.NETCore.App": {
               "privateAssets": "all"
             }
           },
-          "runtimeIdentifierGraphPath": "C:\\Users\\frede\\.dotnet\\sdk\\10.0.402/PortableRuntimeIdentifierGraph.json"
+          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\9.0.306/PortableRuntimeIdentifierGraph.json"
         }
       }
     }

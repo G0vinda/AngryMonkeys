@@ -66,10 +66,22 @@ public class Contact
         EffectiveMassT = 1 / (invertedMassSum + invertedInertiaSumT);
 
         CalculateVelocities();
+        
         //TargetSeparatingVelocity = MathF.Max(0, -Elasticity * SeparatingVelocity);
         TargetSeparatingVelocity = SeparatingVelocity < -RestitutionThreshold
             ? -Elasticity * SeparatingVelocity
             : 0f;
+
+        if (!PhysicsWorld.DoSeparatingVelocityDampening) 
+            return;
+        
+        var incidentAcceleration = incidentCollider.RigidBody?.Acceleration ?? Vector2.Zero;
+        var referenceAcceleration = referenceCollider.RigidBody?.Acceleration ?? Vector2.Zero;
+        var relativeAcceleration = incidentAcceleration - referenceAcceleration;
+        var separatingAcceleration = Vector2.Dot(relativeAcceleration, Normal);
+        
+        var acceleratedSeparatingVelocity = MathF.Min(0f, separatingAcceleration * PhysicsWorld.DeltaTime);
+        TargetSeparatingVelocity = MathF.Max(0f, TargetSeparatingVelocity + Elasticity * acceleratedSeparatingVelocity);
     }
 
     public void CalculateVelocities()

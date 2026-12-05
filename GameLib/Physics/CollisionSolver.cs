@@ -8,8 +8,6 @@ namespace GameLib.Physics;
 
 public static class CollisionSolver
 {
-    private const int SolverIterations = 8;
-    
     public static void ResolveCollisions(List<Collider> activeColliders)
     {
         var contacts = CollisionDetection.FindCollisions(activeColliders);
@@ -19,7 +17,7 @@ public static class CollisionSolver
             contact.ReferenceCollider.TriggerCollisionWith(contact.IncidentCollider);
         }
         
-        for (var i = 0; i < SolverIterations; i++)
+        for (var i = 0; i < PhysicsWorld.PgsIterations; i++)
         {
             foreach (var contact in contacts)
             {
@@ -32,9 +30,12 @@ public static class CollisionSolver
     {
         // Normal velocities
         contact.CalculateVelocities();
+
+        var stabilization = PhysicsWorld.BaumgarteStabilizationFactor *
+                            (contact.CollisionDepth * PhysicsWorld.DeltaTime);
         
         var incrementalNormalImpulseMagnitude =
-            (contact.TargetSeparatingVelocity - contact.SeparatingVelocity + 1f * (contact.CollisionDepth * 0.01666f)) * contact.EffectiveMassN;
+            (contact.TargetSeparatingVelocity - contact.SeparatingVelocity + stabilization) * contact.EffectiveMassN;
         
         var oldNormalImpulse = contact.AccumulatedNormalImpulse;
         contact.AccumulatedNormalImpulse = MathF.Max(0f, oldNormalImpulse + incrementalNormalImpulseMagnitude);

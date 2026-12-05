@@ -71,3 +71,16 @@ C:\Users\frede\GP\AngryMonkeysSolved\GameLib\obj\Debug\net9.0\GameLib.dll
 C:\Users\frede\GP\AngryMonkeysSolved\GameLib\obj\Debug\net9.0\refint\GameLib.dll
 C:\Users\frede\GP\AngryMonkeysSolved\GameLib\obj\Debug\net9.0\GameLib.pdb
 C:\Users\frede\GP\AngryMonkeysSolved\GameLib\obj\Debug\net9.0\ref\GameLib.dll
+E:\GodotProjekte\AngryMonkeys\GameLib\bin\Debug\net9.0\GameLib.deps.json
+E:\GodotProjekte\AngryMonkeys\GameLib\bin\Debug\net9.0\GameLib.dll
+E:\GodotProjekte\AngryMonkeys\GameLib\bin\Debug\net9.0\GameLib.pdb
+E:\GodotProjekte\AngryMonkeys\GameLib\obj\Debug\net9.0\GameLib.csproj.AssemblyReference.cache
+E:\GodotProjekte\AngryMonkeys\GameLib\obj\Debug\net9.0\GameLib.GeneratedMSBuildEditorConfig.editorconfig
+E:\GodotProjekte\AngryMonkeys\GameLib\obj\Debug\net9.0\GameLib.AssemblyInfoInputs.cache
+E:\GodotProjekte\AngryMonkeys\GameLib\obj\Debug\net9.0\GameLib.AssemblyInfo.cs
+E:\GodotProjekte\AngryMonkeys\GameLib\obj\Debug\net9.0\GameLib.csproj.CoreCompileInputs.cache
+E:\GodotProjekte\AngryMonkeys\GameLib\obj\Debug\net9.0\GameLib.sourcelink.json
+E:\GodotProjekte\AngryMonkeys\GameLib\obj\Debug\net9.0\GameLib.dll
+E:\GodotProjekte\AngryMonkeys\GameLib\obj\Debug\net9.0\refint\GameLib.dll
+E:\GodotProjekte\AngryMonkeys\GameLib\obj\Debug\net9.0\GameLib.pdb
+E:\GodotProjekte\AngryMonkeys\GameLib\obj\Debug\net9.0\ref\GameLib.dll

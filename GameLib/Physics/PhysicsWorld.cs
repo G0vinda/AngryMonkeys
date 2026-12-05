@@ -12,6 +12,12 @@ public class PhysicsWorld()
     public static readonly List<RigidBody> RigidBodies = [];
     
     private const float GravitationalAcceleration = 9.81f;
+    public const float DeltaTime = 0.01666f;
+
+    public const bool DoSeparatingVelocityDampening = true;
+    public const float BaumgarteStabilizationFactor = 1f;
+    public const int PgsIterations = 8;
+    
     
     public void Update(double deltaTime)
     {

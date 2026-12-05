@@ -61,19 +61,19 @@ public class AngryMonkeysGame() : Core("AngryMonkeys", 1700, 950)
         ]);
 
         var baseY = Graphics.GraphicsDevice.Viewport.Height - 260;
-        //
-        // woodObstacleTemplate.Instantiate(new Vector2(1000, baseY), MathHelper.ToRadians(90f));
-        // woodObstacleTemplate.Instantiate(new Vector2(1140, baseY), MathHelper.ToRadians(90f));
-        // woodObstacleTemplate.Instantiate(new Vector2(1280, baseY), MathHelper.ToRadians(90f));
-        // woodObstacleTemplate.Instantiate(new Vector2(1070, baseY - 70), MathHelper.ToRadians(90f));
-        // woodObstacleTemplate.Instantiate(new Vector2(1210, baseY - 70), MathHelper.ToRadians(90f));
-        // woodObstacleTemplate.Instantiate(new Vector2(1140, baseY - 140), MathHelper.ToRadians(90f));
-        // woodObstacleTemplate.Instantiate(new Vector2(1140, baseY - 210), MathHelper.ToRadians(90f));
-        // woodObstacleTemplate.Instantiate(new Vector2(1140, baseY - 280), MathHelper.ToRadians(90f));
-        // woodObstacleTemplate.Instantiate(new Vector2(1140, baseY - 350), MathHelper.ToRadians(90f));
-        // woodObstacleTemplate.Instantiate(new Vector2(1140, baseY - 420), MathHelper.ToRadians(90f));
-        //
-        // woodObstacleTemplate.Instantiate(new Vector2(1400, baseY - 50), MathHelper.ToRadians(60f));
+        
+         /*woodObstacleTemplate.Instantiate(new Vector2(1000, baseY), MathHelper.ToRadians(90f));
+         woodObstacleTemplate.Instantiate(new Vector2(1140, baseY), MathHelper.ToRadians(90f));
+         woodObstacleTemplate.Instantiate(new Vector2(1280, baseY), MathHelper.ToRadians(90f));
+         woodObstacleTemplate.Instantiate(new Vector2(1070, baseY - 70), MathHelper.ToRadians(90f));
+         woodObstacleTemplate.Instantiate(new Vector2(1210, baseY - 70), MathHelper.ToRadians(90f));
+         woodObstacleTemplate.Instantiate(new Vector2(1140, baseY - 140), MathHelper.ToRadians(90f));
+         woodObstacleTemplate.Instantiate(new Vector2(1140, baseY - 210), MathHelper.ToRadians(90f));
+         woodObstacleTemplate.Instantiate(new Vector2(1140, baseY - 280), MathHelper.ToRadians(90f));
+         woodObstacleTemplate.Instantiate(new Vector2(1140, baseY - 350), MathHelper.ToRadians(90f));
+         woodObstacleTemplate.Instantiate(new Vector2(1140, baseY - 420), MathHelper.ToRadians(90f));
+        
+         woodObstacleTemplate.Instantiate(new Vector2(1400, baseY - 50), MathHelper.ToRadians(60f));*/
         
         stoneObstacleTemplate.Instantiate(new Vector2(1000, baseY));
         stoneObstacleTemplate.Instantiate(new Vector2(1140, baseY));

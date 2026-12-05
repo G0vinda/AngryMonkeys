@@ -326,19 +326,19 @@
     ]
   },
   "packageFolders": {
-    "C:\\Users\\frede\\.nuget\\packages\\": {}
+    "C:\\Users\\anton\\.nuget\\packages\\": {}
   },
   "project": {
     "version": "1.0.0",
     "restore": {
-      "projectUniqueName": "C:\\Users\\frede\\GP\\AngryMonkeysSolved\\AngryMonkeys\\AngryMonkeys.csproj",
+      "projectUniqueName": "E:\\GodotProjekte\\AngryMonkeys\\AngryMonkeys\\AngryMonkeys.csproj",
       "projectName": "AngryMonkeys",
-      "projectPath": "C:\\Users\\frede\\GP\\AngryMonkeysSolved\\AngryMonkeys\\AngryMonkeys.csproj",
-      "packagesPath": "C:\\Users\\frede\\.nuget\\packages\\",
-      "outputPath": "C:\\Users\\frede\\GP\\AngryMonkeysSolved\\AngryMonkeys\\obj\\",
+      "projectPath": "E:\\GodotProjekte\\AngryMonkeys\\AngryMonkeys\\AngryMonkeys.csproj",
+      "packagesPath": "C:\\Users\\anton\\.nuget\\packages\\",
+      "outputPath": "E:\\GodotProjekte\\AngryMonkeys\\AngryMonkeys\\obj\\",
       "projectStyle": "PackageReference",
       "configFilePaths": [
-        "C:\\Users\\frede\\AppData\\Roaming\\NuGet\\NuGet.Config"
+        "C:\\Users\\anton\\AppData\\Roaming\\NuGet\\NuGet.Config"
       ],
       "originalTargetFrameworks": [
         "net9.0"
@@ -350,8 +350,8 @@
         "net9.0": {
           "targetAlias": "net9.0",
           "projectReferences": {
-            "C:\\Users\\frede\\GP\\AngryMonkeysSolved\\GameLib\\GameLib.csproj": {
-              "projectPath": "C:\\Users\\frede\\GP\\AngryMonkeysSolved\\GameLib\\GameLib.csproj"
+            "E:\\GodotProjekte\\AngryMonkeys\\GameLib\\GameLib.csproj": {
+              "projectPath": "E:\\GodotProjekte\\AngryMonkeys\\GameLib\\GameLib.csproj"
             }
           }
         }
@@ -365,8 +365,7 @@
         "enableAudit": "true",
         "auditLevel": "low",
         "auditMode": "direct"
-      },
-      "SdkAnalysisLevel": "10.0.400"
+      }
     },
     "frameworks": {
       "net9.0": {
@@ -392,30 +391,12 @@
         ],
         "assetTargetFallback": true,
         "warn": true,
-        "downloadDependencies": [
-          {
-            "name": "Microsoft.AspNetCore.App.Ref",
-            "version": "[9.0.21, 9.0.21]"
-          },
-          {
-            "name": "Microsoft.NETCore.App.Host.win-x64",
-            "version": "[9.0.21, 9.0.21]"
-          },
-          {
-            "name": "Microsoft.NETCore.App.Ref",
-            "version": "[9.0.21, 9.0.21]"
-          },
-          {
-            "name": "Microsoft.WindowsDesktop.App.Ref",
-            "version": "[9.0.21, 9.0.21]"
-          }
-        ],
         "frameworkReferences": {
           "Microsoft.NETCore.App": {
             "privateAssets": "all"
           }
         },
-        "runtimeIdentifierGraphPath": "C:\\Users\\frede\\.dotnet\\sdk\\10.0.402/PortableRuntimeIdentifierGraph.json"
+        "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\9.0.306/PortableRuntimeIdentifierGraph.json"
       }
     }
   }
